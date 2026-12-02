@@ -4,11 +4,13 @@ This guide explains how to use Agent Skills with OpenCode in a way that closely 
 
 ## Overview
 
+Automatic workflow selection requires project-local rules configured separately; this fork does not ship root-level workflow configuration. The behavior described below assumes those local rules are in place.
+
 OpenCode supports custom `/commands`, but does not have a native plugin system or automatic skill routing like Claude Code.
 
 Instead, we achieve parity through:
 
-- A strong system prompt (`AGENTS.md`)
+- Locally configured workflow rules
 - The built-in `skill` tool
 - Consistent skill discovery from the `/skills` directory
 
@@ -17,7 +19,7 @@ This creates an **agent-driven workflow** where skills are selected and executed
 While it is possible to recreate `/spec`, `/plan`, and other commands in OpenCode, this integration intentionally uses an agent-driven approach instead:
 
 - Skills are selected automatically based on intent
-- Workflows are enforced via `AGENTS.md`
+- Workflows are enforced by the local rules
 - No manual command invocation is required
 
 This more closely matches how Claude Code behaves in practice, where skills are triggered automatically rather than manually.
@@ -34,12 +36,9 @@ git clone https://github.com/addyosmani/agent-skills.git
 
 2. Open the project in OpenCode.
 
-3. Ensure the following files are present in your workspace:
+3. Ensure the `skills/` directory is present in your workspace and configure local workflow rules for automatic skill selection. These rules are not included in this fork. The upstream setup instructions are available from the [original project](https://github.com/addyosmani/agent-skills).
 
-- `AGENTS.md` (root)
-- `skills/` directory
-
-No additional installation is required.
+Automatic workflow selection requires that separate configuration.
 
 ---
 
@@ -53,7 +52,7 @@ All skills live in:
 skills/<skill-name>/SKILL.md
 ```
 
-OpenCode agents are instructed (via `AGENTS.md`) to:
+The local workflow rules should instruct the system to:
 
 - Detect when a skill applies
 - Invoke the `skill` tool
@@ -139,7 +138,7 @@ For OpenCode to work correctly, the agent must follow these rules:
 - Never skip required workflows (spec, plan, test, etc.)
 - Do not jump directly to implementation
 
-These rules are enforced via `AGENTS.md`.
+These rules must be configured locally.
 
 ---
 
@@ -172,7 +171,7 @@ The agent will automatically select and execute the correct skills.
 OpenCode integration works by combining:
 
 - Structured skills (this repo)
-- Strong agent rules (`AGENTS.md`)
+- Locally configured workflow rules
 - Automatic skill invocation via reasoning
 
 This results in a **fully agent-driven, production-grade engineering workflow** without requiring plugins or manual commands.

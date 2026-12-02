@@ -89,7 +89,7 @@ Add skill contents to your Windsurf rules configuration. See [docs/windsurf-setu
 <details>
 <summary><b>OpenCode</b></summary>
 
-Uses agent-driven skill execution via AGENTS.md and the `skill` tool.
+Uses the `skill` tool with separately configured project-local workflow rules.
 
 See [docs/opencode-setup.md](docs/opencode-setup.md).
 
